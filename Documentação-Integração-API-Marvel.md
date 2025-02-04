@@ -117,6 +117,18 @@ id | name | description | comics_returned | stories_returned | events_returned
 -- | -- | -- | -- | -- | --
 1 | Spider-Man | A friendly neighborhood hero | 100 | 50 | 10
 
+<p><strong>Tabela de Quadrinhos</strong>:</p>
+
+| id  | comic_title        | characters_returned | events_returned |
+| --- | ------------------ | ------------------- | --------------- |
+| 1   | Amazing Spider-Man | 10                  | 5               |
+
+<p><strong>Tabela de Eventos</strong>:</p>
+
+| id  | title          | description     | start       | end         | characters_returned | comics_returned |
+| --- | -------------- | --------------- | ----------- | ----------- | ------------------- | --------------- |
+| 1   | Spider-Verse   | Multiverse event | 2023-01-01  | 2023-01-10  | 50                  | 20              |
+
 
 </li>
 </ul>
