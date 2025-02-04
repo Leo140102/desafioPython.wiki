@@ -1,104 +1,127 @@
-# Descrição Geral
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Documentação Completa do Código</h1>
+<p>Este código realiza uma integração com a API pública da Marvel, obtendo dados sobre personagens, quadrinhos e eventos. Os dados são armazenados em um banco de dados SQLite e são manipulados e exibidos em DataFrames utilizando a biblioteca Pandas.</p>
+<h2>Dependências</h2>
+<p>O código depende das seguintes bibliotecas:</p>
+<ul>
+<li><code inline="">hashlib</code>: Para gerar o hash MD5 necessário para autenticação na API.</li>
+<li><code inline="">requests</code>: Para realizar requisições HTTP à API da Marvel.</li>
+<li><code inline="">pandas</code>: Para manipulação dos dados retornados e exibição em DataFrames.</li>
+<li><code inline="">sqlite3</code>: Para interação com o banco de dados SQLite.</li>
+<li><code inline="">google.colab</code>: Para obter as chaves de API do ambiente do Google Colab.</li>
+</ul>
+<h2>Funções</h2>
+<h3><code inline="">get_api_keys()</code></h3>
+<h4>Descrição</h4>
+<p>Esta função obtém as chaves de API do usuário a partir do ambiente do Google Colab.</p>
+<h4>Retorno</h4>
+<ul>
+<li><strong>Tipo</strong>: <code inline="">tuple</code></li>
+<li><strong>Valor</strong>: Uma tupla contendo a chave pública (<code inline="">PUBLIC_KEY</code>) e a chave privada (<code inline="">PRIVATE_KEY</code>).</li>
+</ul>
+<hr>
+<h3><code inline="">generate_md5_hash(public_key, private_key)</code></h3>
+<h4>Descrição</h4>
+<p>Esta função gera um hash MD5 utilizando o timestamp fixo "1", a chave pública e a chave privada fornecidas. Esse hash é utilizado para autenticação na API da Marvel.</p>
+<h4>Parâmetros</h4>
+<ul>
+<li><code inline="">public_key</code> (str): Chave pública da API.</li>
+<li><code inline="">private_key</code> (str): Chave privada da API.</li>
+</ul>
+<h4>Retorno</h4>
+<ul>
+<li><strong>Tipo</strong>: <code inline="">str</code></li>
+<li><strong>Valor</strong>: O hash MD5 gerado.</li>
+</ul>
+<hr>
+<h3><code inline="">fetch_data_from_api(endpoint, public_key, hash_md5)</code></h3>
+<h4>Descrição</h4>
+<p>Esta função realiza uma requisição HTTP <code inline="">GET</code> para a API da Marvel e retorna os dados de todas as páginas do endpoint solicitado.</p>
+<h4>Parâmetros</h4>
+<ul>
+<li><code inline="">endpoint</code> (str): O endpoint da API que será consultado (ex: "v1/public/characters").</li>
+<li><code inline="">public_key</code> (str): Chave pública da API.</li>
+<li><code inline="">hash_md5</code> (str): Hash MD5 gerado para autenticação.</li>
+</ul>
+<h4>Retorno</h4>
+<ul>
+<li><strong>Tipo</strong>: <code inline="">dict</code></li>
+<li><strong>Valor</strong>: Os dados retornados pela API, no formato JSON.</li>
+</ul>
+<hr>
+<h3><code inline="">create_tables(cursor)</code></h3>
+<h4>Descrição</h4>
+<p>Esta função cria as tabelas necessárias no banco de dados SQLite se elas não existirem.</p>
+<h4>Parâmetros</h4>
+<ul>
+<li><code inline="">cursor</code> (sqlite3.Cursor): Um cursor de banco de dados para executar comandos SQL.</li>
+</ul>
+<h4>Tabelas Criadas</h4>
+<ul>
+<li><strong>characters</strong>: Tabela contendo dados sobre personagens.</li>
+<li><strong>comics</strong>: Tabela contendo dados sobre quadrinhos.</li>
+<li><strong>events</strong>: Tabela contendo dados sobre eventos.</li>
+</ul>
+<hr>
+<h3><code inline="">insert_data_into_db(cursor, data, table_name)</code></h3>
+<h4>Descrição</h4>
+<p>Esta função insere os dados retornados da API nas tabelas correspondentes no banco de dados.</p>
+<h4>Parâmetros</h4>
+<ul>
+<li><code inline="">cursor</code> (sqlite3.Cursor): Um cursor de banco de dados para executar comandos SQL.</li>
+<li><code inline="">data</code> (list): Lista de dados que serão inseridos na tabela.</li>
+<li><code inline="">table_name</code> (str): Nome da tabela onde os dados serão inseridos. Pode ser "characters", "comics" ou "events".</li>
+</ul>
+<h4>Comportamento</h4>
+<ul>
+<li>A função insere os dados na tabela correspondente (<code inline="">characters</code>, <code inline="">comics</code>, ou <code inline="">events</code>) com base no nome da tabela fornecido.</li>
+</ul>
+<hr>
+<h3><code inline="">main()</code></h3>
+<h4>Descrição</h4>
+<p>Esta função é o ponto de entrada do programa. Ela executa todo o processo, desde a obtenção das chaves de API até a inserção dos dados no banco de dados e a exibição dos resultados.</p>
+<h4>Fluxo</h4>
+<ol>
+<li>Obtém as chaves de API utilizando a função <code inline="">get_api_keys()</code>.</li>
+<li>Gera o hash MD5 para autenticação utilizando a função <code inline="">generate_md5_hash()</code>.</li>
+<li>Faz requisições para a API da Marvel utilizando a função <code inline="">fetch_data_from_api()</code> para obter os dados sobre personagens, quadrinhos e eventos.</li>
+<li>Conecta ao banco de dados SQLite e cria as tabelas utilizando a função <code inline="">create_tables()</code>.</li>
+<li>Insere os dados nas tabelas correspondentes utilizando a função <code inline="">insert_data_into_db()</code>.</li>
+<li>Lê os dados das tabelas do banco de dados e os exibe utilizando o Pandas.</li>
+</ol>
+<h4>Exceções Tratadas</h4>
+<ul>
+<li><strong>requests.exceptions.RequestException</strong>: Em caso de erro ao fazer a requisição à API.</li>
+<li><strong>sqlite3.DatabaseError</strong>: Em caso de erro no banco de dados.</li>
+<li><strong>Exception</strong>: Para qualquer erro inesperado que possa ocorrer durante a execução do programa.</li>
+</ul>
+<hr>
+<h2>Exemplo de Execução</h2>
+<ol>
+<li><strong>Obtenção das Chaves de API</strong>: O código começa com a obtenção das chaves públicas e privadas do ambiente do Google Colab.</li>
+<li><strong>Geração do Hash MD5</strong>: Um hash MD5 é gerado utilizando as chaves de API para autenticação.</li>
+<li><strong>Requisição à API da Marvel</strong>: O código realiza requisições à API da Marvel para buscar dados sobre personagens, quadrinhos e eventos.</li>
+<li><strong>Criação de Banco de Dados</strong>: O banco de dados SQLite é criado com tabelas para armazenar os dados.</li>
+<li><strong>Inserção de Dados</strong>: Os dados obtidos da API são inseridos nas respectivas tabelas no banco de dados.</li>
+<li><strong>Exibição dos Dados</strong>: As tabelas de personagens, quadrinhos e eventos são exibidas como DataFrames utilizando o Pandas.</li>
+</ol>
+<hr>
+<h2>Exemplo de Saída</h2>
+<p>Após a execução do código, as seguintes tabelas são exibidas:</p>
+<ul>
+<li>
+<p><strong>Tabela de Personagens</strong>:</p>
 
-Este código realiza a integração com a API da Marvel para obter dados sobre personagens, quadrinhos e eventos, e os armazena em um banco de dados SQLite. Além disso, ele exibe os dados extraídos em formato de tabelas utilizando a biblioteca pandas.
+id | name | description | comics_returned | stories_returned | events_returned
+-- | -- | -- | -- | -- | --
+1 | Spider-Man | A friendly neighborhood hero | 100 | 50 | 10
 
-## Funções
 
-### 1. `get_api_keys()`
-- **Descrição**: Obtém as chaves de API públicas e privadas do usuário a partir do `userdata` (utilizado no Google Colab).
-- **Retorno**: Retorna uma tupla contendo a chave pública e a chave privada.
-
-![SecretKeys](https://github.com/user-attachments/assets/f9bb5e2d-511f-4b0c-b08f-ed19af71a9bd)
-
-### 2. `generate_md5_hash(public_key, private_key)`
-- **Descrição**: Gera um hash MD5 necessário para autenticação na API da Marvel.
-- **Parâmetros**:
-  - `public_key` (str): A chave pública da API.
-  - `private_key` (str): A chave privada da API.
-- **Retorno**: Retorna o hash MD5 gerado como uma string.
-
-### 3. `fetch_data_from_api(endpoint, public_key, hash_md5)`
-- **Descrição**: Realiza uma requisição GET para a API da Marvel com os parâmetros fornecidos.
-- **Parâmetros**:
-  - `endpoint` (str): O endpoint da API a ser acessado (ex: "v1/public/characters").
-  - `public_key` (str): A chave pública da API.
-  - `hash_md5` (str): O hash MD5 gerado para autenticação.
-- **Retorno**: Retorna os dados da API no formato JSON.
-- **Exceções**: Levanta uma exceção `requests.exceptions.RequestException` em caso de erro na requisição.
-
-### 4. `create_tables(cursor)`
-- **Descrição**: Cria as tabelas no banco de dados SQLite, caso não existam.
-- **Parâmetros**:
-  - `cursor` (sqlite3.Cursor): O cursor da conexão com o banco de dados.
-- **Tabelas Criadas**:
-  - `characters`: Armazena dados de personagens, com os campos `id`, `name` e `description`.
-  - `comics`: Armazena dados de quadrinhos, com o campo `comic_title`.
-  - `events`: Armazena dados de eventos, com os campos `title`, `description`, `start` e `end`.
-
-### 5. `insert_data_into_db(cursor, data, table_name)`
-- **Descrição**: Insere dados extraídos da API na tabela especificada do banco de dados.
-- **Parâmetros**:
-  - `cursor` (sqlite3.Cursor): O cursor da conexão com o banco de dados.
-  - `data` (list): A lista de dados a ser inserida na tabela.
-  - `table_name` (str): O nome da tabela onde os dados serão inseridos (pode ser "characters", "comics" ou "events").
-- **Exceções**: Nenhuma exceção é explicitamente levantada, mas erros podem ocorrer durante a inserção de dados no banco de dados.
-
-### 6. `main()`
-- **Descrição**: Função principal que executa o processo completo de:
-  1. Obtenção das chaves de API.
-  2. Geração do hash MD5.
-  3. Extração dos dados de personagens, quadrinhos e eventos da API da Marvel.
-  4. Conexão ao banco de dados SQLite.
-  5. Criação das tabelas no banco de dados.
-  6. Inserção dos dados nas tabelas.
-  7. Leitura dos dados das tabelas usando pandas.
-  8. Exibição dos dados das tabelas.
-- **Exceções**:
-  - Captura de exceções de requisição à API (`requests.exceptions.RequestException`).
-  - Captura de exceções de banco de dados (`sqlite3.DatabaseError`).
-  - Captura de exceções gerais (`Exception`).
-
-## Fluxo do Código
-
-1. **Obtendo as Chaves de API**: As chaves públicas e privadas são obtidas da configuração do Google Colab.
-2. **Gerando o Hash MD5**: O código gera o hash MD5 necessário para autenticação na API da Marvel.
-3. **Requisição à API**: São realizadas requisições GET para os endpoints de personagens, quadrinhos e eventos, usando as chaves e o hash gerado.
-4. **Conexão com o Banco de Dados**: Conecta-se ao banco de dados SQLite e cria as tabelas necessárias, caso ainda não existam.
-5. **Inserção de Dados**: Insere os dados obtidos da API nas tabelas correspondentes no banco de dados.
-6. **Exibição dos Dados**: Lê os dados do banco de dados usando pandas e exibe os resultados em formato de tabela.
-
-## Exemplo de Saída
-
-Após a execução do código, as tabelas com os dados extraídos da API da Marvel serão exibidas, como mostrado abaixo:
-
-### Tabela de Personagens:
-
-| id  | name         | description      |
-| --- | ------------ | ---------------- |
-| 1   | Spider-Man   | A hero           |
-| 2   | Iron Man     | A billionaire    |
-| ... | ...          | ...              |
-
-### Tabela de Quadrinhos:
-
-| id  | comic_title              |
-| --- | ------------------------ |
-| 1   | Amazing Spider-Man       |
-| 2   | Iron Man #1              |
-| ... | ...                      |
-
-### Tabela de Eventos:
-
-| id  | title        | description | start       | end         |
-| --- | ------------ | ----------- | ----------- | ----------- |
-| 1   | Secret Wars | Big battle  | 2015-05-01  | 2015-10-01  |
-| ... | ...          | ...         | ...         | ...         |
-
-## Dependências
-
-### Bibliotecas:
-- `hashlib`: Para gerar o hash MD5.
-- `requests`: Para realizar as requisições HTTP.
-- `pandas`: Para trabalhar com tabelas e exibir os dados.
-- `sqlite3`: Para interagir com o banco de dados SQLite.
-- `google.colab.userdata`: Para obter as chaves de API no ambiente do Google Colab.
+</li>
+</ul>
+<hr>
+<h2>Conclusão</h2>
+<p>Este código integra a API da Marvel, recuperando dados sobre personagens, quadrinhos e eventos e armazenando essas informações em um banco de dados SQLite. Os dados são manipulados e exibidos com o uso de Pandas, facilitando a análise e a visualização dos dados.</p></body></html><!--EndFragment-->
+</body>
+</html>
