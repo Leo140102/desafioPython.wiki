@@ -116,7 +116,7 @@ from google.colab import userdata
           <li><strong>Requisição à API da Marvel</strong>: O código realiza requisições à API da Marvel para buscar dados sobre personagens, quadrinhos e eventos.</li>
           <li><strong>Criação de Banco de Dados</strong>: O banco de dados SQLite é criado com tabelas para armazenar os dados.</li>
           <li><strong>Inserção de Dados</strong>: Os dados obtidos da API são inseridos nas respectivas tabelas no banco de dados.</li>
-          <li><strong>Exibição dos Dados</strong>: As tabelas de personagens, quadrinhos e eventos são exibidas como DataFrames utilizando o Pandas.</li>
+          <li><strong>Exibição dos Dados</strong>: As tabelas de personagens, quadrinhos e eventos são exibidas como DataFrames utilizando o Pandas e gerado arquivos .CSV correspondentes.</li>
         </ol>
         <hr>
         <h2>Exemplo de Saída</h2>
