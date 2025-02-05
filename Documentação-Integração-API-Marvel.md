@@ -125,8 +125,8 @@ from google.colab import userdata
           <li>
             <p><strong>Tabela de Personagens</strong>:</p>
             <pre>
-id | name        | description                  | comics_returned | stories_returned | events_returned
----|-------------|------------------------------|-----------------|------------------|-----------------
+id | name        | description                   | comics_returned | stories_returned | events_returned
+---|-------------|-------------------------------|-----------------|------------------|-----------------
 1  | Spider-Man  | A friendly neighborhood hero  | 100             | 50               | 10
             </pre>
             <p><strong>Tabela de Quadrinhos</strong>:</p>
@@ -145,7 +145,7 @@ id  | title          | description     | start       | end         | characters_
         </ul>
         <hr>
         <h2>Conclusão</h2>
-        <p>Este código integra a API da Marvel, recuperando dados sobre personagens, quadrinhos e eventos e armazenando essas informações em um banco de dados SQLite. Os dados são manipulados e exibidos com o uso de Pandas, facilitando a análise e a visualização dos dados.</p>
+        <p>Este código integra a API da Marvel, recuperando dados sobre personagens, quadrinhos e eventos e armazenando essas informações em um banco de dados SQLite. Os dados são manipulados e exibidos com o uso de Pandas e gerado arquivos .CSV correspondentes, facilitando a análise e a visualização dos dados.</p>
       </body>
     </html>
     <!--EndFragment-->
